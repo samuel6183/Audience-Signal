@@ -6,7 +6,7 @@ Build these notebooks as each stage is completed. Every notebook explains the re
 2. `02_content_analysis.ipynb` — NLP basics, tokenisation, vocabulary, TF-IDF mathematics, sparse matrices, cosine similarity, a walkthrough of the current recommender, limitations and responsible-use exercises.
 3. `03_recommendation_evaluation.ipynb` — leakage-aware hold-out evaluation, Precision@K, Recall@K, Hit Rate@K, coverage, diversity and a popularity baseline.
 4. `04_content_recommendations.ipynb` — user profiles, explicit feedback, TF-IDF profile averaging, cosine similarity, ranking, explanations and cold-start limitations.
-5. `05_tfidf_baseline.ipynb` — deeper feature engineering, parameter experiments and baseline comparisons.
+5. `05_tfidf_baseline.ipynb` — TF-IDF settings, vocabulary and sparsity, n-grams, document frequency, sublinear term frequency, ranking overlap and experiment design.
 6. `06_semantic_recommendations.ipynb` — sentence embeddings and semantic similarity.
 7. `07_model_comparison.ipynb` — relevance, diversity, novelty, robustness and model selection.
 
