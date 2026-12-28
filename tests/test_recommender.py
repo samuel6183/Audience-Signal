@@ -33,3 +33,16 @@ def test_metric_values():
 def test_metric_rejects_invalid_k():
     with pytest.raises(ValueError):
         precision_at_k(["a"], {"a"}, 0)
+
+
+def test_recommendations_exclude_negative_and_positive_seen_items():
+    users, items, events = generate_demo_data(seed=19)
+    user_id = users.iloc[0].user_id
+    user_events = events.loc[events.user_id == user_id].copy()
+    # Ensure this fixture has one positive and one explicit negative history item.
+    positive_id = user_events.loc[user_events.rating > 0, "item_id"].iloc[0]
+    negative_id = user_events.loc[user_events.rating == 0, "item_id"].iloc[0]
+    _, matrix = build_content_matrix(items)
+    result = recommend_for_user(user_id, items, user_events, matrix, top_k=len(items))
+    assert positive_id not in set(result.item_id)
+    assert negative_id not in set(result.item_id)
