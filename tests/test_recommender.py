@@ -37,9 +37,14 @@ def test_metric_rejects_invalid_k():
 
 def test_recommendations_exclude_negative_and_positive_seen_items():
     users, items, events = generate_demo_data(seed=19)
-    user_id = users.iloc[0].user_id
-    user_events = events.loc[events.user_id == user_id].copy()
-    # Ensure this fixture has one positive and one explicit negative history item.
+    user_id = None
+    user_events = None
+    for candidate_id, group in events.groupby("user_id"):
+        if (group.rating > 0).any() and (group.rating == 0).any():
+            user_id = candidate_id
+            user_events = group.copy()
+            break
+    assert user_id is not None, "Synthetic fixture should include mixed explicit feedback."
     positive_id = user_events.loc[user_events.rating > 0, "item_id"].iloc[0]
     negative_id = user_events.loc[user_events.rating == 0, "item_id"].iloc[0]
     _, matrix = build_content_matrix(items)
