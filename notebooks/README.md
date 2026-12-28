@@ -8,6 +8,6 @@ Build these notebooks as each stage is completed. Every notebook explains the re
 4. `04_content_recommendations.ipynb` — user profiles, explicit feedback, TF-IDF profile averaging, cosine similarity, ranking, explanations and cold-start limitations.
 5. `05_tfidf_baseline.ipynb` — TF-IDF settings, vocabulary and sparsity, n-grams, document frequency, sublinear term frequency, ranking overlap and experiment design.
 6. `06_semantic_recommendations.ipynb` — sentence embeddings, semantic similarity, TF-IDF comparison, model limitations and responsible-use considerations.
-7. `07_model_comparison.ipynb` — relevance, diversity, novelty, robustness and model selection.
+7. `07_model_comparison.ipynb` — TF-IDF, popularity and optional semantic model comparison using relevance, coverage, intra-list diversity, novelty, seed sensitivity and model-selection trade-offs.
 
 Do not present synthetic results as evidence of real customer behaviour. Keep real personal data out of the teaching notebooks unless a separate, documented data-governance review has approved its use.
