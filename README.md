@@ -26,7 +26,7 @@ NEXUS is not designed for covert profiling, sensitive-trait inference, individua
 3. Build recommendations from items a demo user explicitly liked.
 4. Explain recommendations using similarity to previously liked content.
 5. Evaluate ranking quality with held-out interactions in subsequent experiments.
-6. Demonstrate the baseline through Streamlit, including explicit topic filters and a popularity comparison.
+6. Demonstrate the baseline through Streamlit, including explicit topic filters, a popularity comparison, and consent-gated session-only feedback controls.
 
 ## Quick start
 
