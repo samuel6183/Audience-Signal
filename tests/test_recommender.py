@@ -51,3 +51,34 @@ def test_recommendations_exclude_negative_and_positive_seen_items():
     result = recommend_for_user(user_id, items, user_events, matrix, top_k=len(items))
     assert positive_id not in set(result.item_id)
     assert negative_id not in set(result.item_id)
+
+
+def test_session_feedback_is_applied_without_mutating_original_data():
+    from nexus_intelligence.recommendations.feedback import apply_session_feedback
+
+    original = pd.DataFrame(
+        [
+            {"user_id": "u1", "item_id": "a", "rating": 5},
+            {"user_id": "u1", "item_id": "b", "rating": 0},
+            {"user_id": "u2", "item_id": "a", "rating": 4},
+        ]
+    )
+    updated = apply_session_feedback(original, "u1", {"b": 5, "c": 0})
+
+    assert len(original) == 3
+    assert len(updated) == 4
+    assert updated.loc[
+        (updated.user_id == "u1") & (updated.item_id == "b"), "rating"
+    ].iloc[0] == 5
+    assert ((updated.user_id == "u1") & (updated.item_id == "c")).any()
+    assert ((updated.user_id == "u2") & (updated.item_id == "a")).any()
+
+
+def test_session_feedback_rejects_invalid_rating():
+    from nexus_intelligence.recommendations.feedback import apply_session_feedback
+
+    original = pd.DataFrame(
+        [{"user_id": "u1", "item_id": "a", "rating": 5}]
+    )
+    with pytest.raises(ValueError):
+        apply_session_feedback(original, "u1", {"b": 9})
