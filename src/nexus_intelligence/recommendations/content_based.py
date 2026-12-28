@@ -1,4 +1,5 @@
 """Content-based recommendations from explicit positive interactions."""
+import numpy as np
 import pandas as pd
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -26,7 +27,7 @@ def recommend_for_user(user_id, items, interactions, item_matrix, top_k=5):
     if not liked_positions:
         return pd.DataFrame(columns=columns)
 
-    profile = item_matrix[liked_positions].mean(axis=0)
+    profile = np.asarray(item_matrix[liked_positions].mean(axis=0))
     scores = cosine_similarity(profile, item_matrix).ravel()
     candidates = items.loc[~items.item_id.isin(liked_ids)].copy()
     candidates["_score"] = [scores[i] for i in candidates.index]
