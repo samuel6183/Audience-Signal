@@ -7,7 +7,7 @@ Build these notebooks as each stage is completed. Every notebook explains the re
 3. `03_recommendation_evaluation.ipynb` — leakage-aware hold-out evaluation, Precision@K, Recall@K, Hit Rate@K, coverage, diversity and a popularity baseline.
 4. `04_content_recommendations.ipynb` — user profiles, explicit feedback, TF-IDF profile averaging, cosine similarity, ranking, explanations and cold-start limitations.
 5. `05_tfidf_baseline.ipynb` — TF-IDF settings, vocabulary and sparsity, n-grams, document frequency, sublinear term frequency, ranking overlap and experiment design.
-6. `06_semantic_recommendations.ipynb` — sentence embeddings and semantic similarity.
+6. `06_semantic_recommendations.ipynb` — sentence embeddings, semantic similarity, TF-IDF comparison, model limitations and responsible-use considerations.
 7. `07_model_comparison.ipynb` — relevance, diversity, novelty, robustness and model selection.
 
 Do not present synthetic results as evidence of real customer behaviour. Keep real personal data out of the teaching notebooks unless a separate, documented data-governance review has approved its use.
